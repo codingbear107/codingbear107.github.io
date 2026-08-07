@@ -181,7 +181,38 @@ const projects: readonly Project[] = [
   },
 ]
 
-const otherWork = [
+type OtherWork = {
+  label: string
+  title: string
+  description: string
+  meta: string
+  // 비공개 저장소 프로젝트는 링크가 없다. 그 경우 카드는 링크가 아닌 정적 블록으로 렌더한다.
+  href?: string
+}
+
+const otherWork: readonly OtherWork[] = [
+  {
+    label: 'LIVE',
+    title: '이음길',
+    description:
+      '동작구의 숨은 관광지로 관광 흐름을 순환시키는 모바일 웹. TourAPI 5종 실데이터, 후보 28곳.',
+    meta: 'Firebase · TourAPI · TMAP',
+    href: 'https://ieum-gil.web.app',
+  },
+  {
+    label: 'PRIVATE',
+    title: 'SKYNET',
+    description:
+      '말로 맥을 조작하되 위험한 행동은 전부 승인을 거치는 비서. 한국어 전사 CER 10.1%.',
+    meta: 'Swift · On-device STT · Approval Gate',
+  },
+  {
+    label: 'RESEARCH',
+    title: 'AI 반도체 AER',
+    description:
+      '뉴런 모방 칩의 주소 이벤트 통신 병목을 분석하고 개선 RTL을 만든다. RR 중재 Jain 1.0.',
+    meta: 'Verilog · RTL · Arbitration',
+  },
   {
     label: 'LIVE',
     title: 'CodeType',
@@ -206,7 +237,7 @@ const otherWork = [
     meta: 'Python · PyTorch · Domain Generalization',
     href: 'https://github.com/codingbear107/medical_ai',
   },
-] as const
+]
 
 const capabilities = [
   {
@@ -685,26 +716,44 @@ function App() {
             <h2>작게 만들고,<br />끝까지 확인한 것들.</h2>
           </div>
           <div className="other-grid">
-            {otherWork.map((item, index) => (
-              <a
-                aria-label={`${item.title} 열기 (새 탭)`}
-                className="other-card"
-                data-reveal
-                href={item.href}
-                key={item.title}
-                rel="noreferrer"
-                style={{ '--delay': `${index * 70}ms` } as React.CSSProperties}
-                target="_blank"
-              >
-                <span className="other-label" lang="en">{item.label}</span>
-                <div>
-                  <h3>{item.title}</h3>
-                  <ArrowUpRight size={24} />
-                </div>
-                <p>{item.description}</p>
-                <small>{item.meta}</small>
-              </a>
-            ))}
+            {otherWork.map((item, index) => {
+              const style = { '--delay': `${index * 70}ms` } as React.CSSProperties
+              const body = (
+                <>
+                  <span className="other-label" lang="en">{item.label}</span>
+                  <div>
+                    <h3>{item.title}</h3>
+                    {/* 화살표는 열 수 있다는 표시다. 링크가 없으면 붙이지 않는다. */}
+                    {item.href ? <ArrowUpRight size={24} /> : null}
+                  </div>
+                  <p>{item.description}</p>
+                  <small>{item.meta}</small>
+                </>
+              )
+
+              if (!item.href) {
+                return (
+                  <div className="other-card" data-reveal key={item.title} style={style}>
+                    {body}
+                  </div>
+                )
+              }
+
+              return (
+                <a
+                  aria-label={`${item.title} 열기 (새 탭)`}
+                  className="other-card"
+                  data-reveal
+                  href={item.href}
+                  key={item.title}
+                  rel="noreferrer"
+                  style={style}
+                  target="_blank"
+                >
+                  {body}
+                </a>
+              )
+            })}
           </div>
         </section>
 
