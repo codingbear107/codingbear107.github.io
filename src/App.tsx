@@ -186,16 +186,27 @@ type OtherWork = {
   title: string
   description: string
   meta: string
+  image?: string
+  imageAlt?: string
   // 비공개 저장소 프로젝트는 링크가 없다. 그 경우 카드는 링크가 아닌 정적 블록으로 렌더한다.
   href?: string
 }
 
 const otherWork: readonly OtherWork[] = [
   {
+    label: 'TEAM COMPETITION',
+    title: 'LG Aimers 9기',
+    description:
+      '147만 투구 로그로 2025 제구 성공 확률을 예측한 팀 해커톤. 실패 유형 4클래스, 플라툰·투스트라이크 조건부 통계와 CatBoost–TabM 앙상블을 실험했습니다.',
+    meta: 'PUBLIC 1103.51931 · 228위 · MultiClass · CatBoost · TabM',
+    image: '/evidence/lg-aimers-9-leaderboard-228.jpg',
+    imageAlt: 'LG Aimers 9기 공개 리더보드에서 팀이 1103.51931점으로 228위를 기록한 화면',
+  },
+  {
     label: 'LIVE',
     title: '이음길',
     description:
-      '동작구의 숨은 관광지로 관광 흐름을 순환시키는 모바일 웹. TourAPI 5종 실데이터, 후보 28곳.',
+      '호남 IS 해커톤의 오버투어리즘 대안을 관광데이터 활용 공모전용 모바일 웹으로 확장. 인증·방문·평가·다음 장소까지 이어지는 흐름을 구현했습니다.',
     meta: 'Firebase · TourAPI · TMAP',
     href: 'https://ieum-gil.web.app',
   },
@@ -210,7 +221,7 @@ const otherWork: readonly OtherWork[] = [
     label: 'RESEARCH',
     title: 'AI 반도체 AER',
     description:
-      '뉴런 모방 칩의 주소 이벤트 통신 병목을 분석하고 개선 RTL을 만든다. RR 중재 Jain 1.0.',
+      '뉴런 모방 칩의 주소 이벤트 통신 병목을 팀으로 개선. 기능 검증 19/19를 통과하고 같은 합성 조건에서 two-pass RR의 잠정 PPA를 비교했습니다.',
     meta: 'Verilog · RTL · Arbitration',
   },
   {
@@ -233,7 +244,7 @@ const otherWork: readonly OtherWork[] = [
     label: 'OPEN SOURCE',
     title: 'Medical AI',
     description:
-      '의료영상 퓨샷 도메인 일반화를 실험한 ML 파이프라인. 워밍업 Combined 0.7913.',
+      '의료영상 퓨샷 도메인 일반화를 실험한 팀 해커톤. 3-view 학습·EWC와 replay·TTA를 결합한 파이프라인으로 공식 Combined 0.7174를 기록했습니다.',
     meta: 'Python · PyTorch · Domain Generalization',
     href: 'https://github.com/codingbear107/medical_ai',
   },
@@ -710,7 +721,7 @@ function App() {
           </div>
         </section>
 
-        <section className="section other-section">
+        <section className="section other-section" id="other-work">
           <div className="other-heading" data-reveal>
             <p className="section-kicker" lang="en">OTHER WORK</p>
             <h2>작게 만들고,<br />끝까지 확인한 것들.</h2>
@@ -727,6 +738,14 @@ function App() {
                     {item.href ? <ArrowUpRight size={24} /> : null}
                   </div>
                   <p>{item.description}</p>
+                  {item.image ? (
+                    <img
+                      alt={item.imageAlt ?? ''}
+                      className="other-proof"
+                      loading="lazy"
+                      src={item.image}
+                    />
+                  ) : null}
                   <small>{item.meta}</small>
                 </>
               )
@@ -806,7 +825,7 @@ function App() {
               <div><dt>Based in</dt><dd>Seoul, Korea</dd></div>
               <div><dt>Study</dt><dd>CAU · Intelligent Semiconductor Engineering</dd></div>
               <div><dt>Focus</dt><dd>AI Product · EdTech · SaaS</dd></div>
-              <div><dt>Current · 2026.07</dt><dd lang="ko">LG Aimers 9기 Phase I 수강 · 2026 AI 반도체 회로 설계 경진대회 1차 결과 제출 준비</dd></div>
+              <div><dt>Recent · 2026.09</dt><dd lang="ko">LG Aimers 9기 온라인 해커톤 팀 참여 · 멀티클래스·조건부 통계·앙상블 실험 · 최종 228위</dd></div>
             </dl>
           </div>
         </section>

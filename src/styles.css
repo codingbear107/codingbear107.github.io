@@ -1474,6 +1474,14 @@
     word-break: keep-all;
   }
 
+  .other-proof {
+    width: 100%;
+    margin-top: 24px;
+    border: 1px solid var(--line);
+    aspect-ratio: 16 / 7.5;
+    object-fit: cover;
+  }
+
   .other-card > small {
     margin-top: auto;
     padding-top: 30px;

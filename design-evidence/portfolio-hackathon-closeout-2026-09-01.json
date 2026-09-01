@@ -1,0 +1,139 @@
+{
+  "schema_version": "1.1",
+  "workflow": {
+    "mode": "PATCH",
+    "reason": "기존 포트폴리오의 OTHER WORK와 ABOUT에서 종료된 해커톤 이력을 정확한 최신 상태로 갱신하는 국소 콘텐츠 패치다.",
+    "affected_task": "방문자가 김기범의 최근 팀 해커톤 경험과 검증된 결과를 파악한다.",
+    "intended_outcome": "LG Aimers의 팀 참여, 주요 실험 방법, 공개 점수와 순위가 세부 제출 후보 설명 없이 명확하게 보인다.",
+    "current_contract": "기존 단일 페이지의 카드 그리드, 타이포그래피, 색상, 정적 카드와 외부 링크 카드의 구분을 유지한다.",
+    "invariants": [
+      "기존 내비게이션과 대표 프로젝트 흐름을 바꾸지 않는다.",
+      "링크가 없는 카드는 클릭 가능한 것처럼 보이지 않는다.",
+      "기존 브랜드 색상·간격·타이포그래피를 유지한다.",
+      "확인되지 않은 심사 결과를 확정형으로 쓰지 않는다."
+    ],
+    "affected_gates": [
+      "Aimers 카드의 정확한 점수·순위·팀 실험 서술",
+      "리더보드 이미지의 대체 텍스트",
+      "3열 데스크톱과 1열 모바일 카드 레이아웃",
+      "ABOUT의 최신 활동 문구"
+    ],
+    "rendered_evidence": {
+      "kind": "manual_render_inspection",
+      "artifact": "design-evidence/portfolio-hackathon-closeout-2026-09-01/after-other-desktop-crop.png; design-evidence/portfolio-hackathon-closeout-2026-09-01/after-other-mobile-crop.png",
+      "result": "1440px와 390px 실제 production preview에서 Aimers 카드·리더보드 이미지·메타 문구가 노출되고 가로 overflow나 카드 겹침이 없음을 확인했다."
+    },
+    "omitted_deep_gates_reason": "LOW 위험도의 정적 콘텐츠·이미지 패치이며 새 사용자 흐름, 서비스 백스테이지, 입력 상태나 비동기 상호작용을 만들지 않아 전체 여정·서비스 블루프린트·사용자 테스트는 생략했다."
+  },
+  "risk": {
+    "profile": "LOW",
+    "rationale": "정적 포트폴리오의 텍스트·이미지·단일 CSS 규칙만 바꾸며 인증, 데이터 쓰기, 결제, 외부 배포 로직에는 영향이 없다.",
+    "profile_change": null,
+    "waivers": []
+  },
+  "brief": {
+    "actor": "채용 담당자, 협업 제안자, 포트폴리오 방문자",
+    "context": "OTHER WORK와 ABOUT에서 최근 프로젝트 경험을 짧게 훑는 상황",
+    "job_or_motivation": "팀 대회에서 어떤 문제를 맡고 어떤 방법을 실제로 시도했는지 빠르게 판단한다.",
+    "observed_problem": "LG Aimers 결과가 누락돼 있고 ABOUT은 Phase I 수강 중이라는 종료 전 상태였다.",
+    "desired_user_outcome": "팀 참여, 멀티클래스·조건부 통계·앙상블 경험, 공개 1103.51931점·228위를 한 카드에서 이해한다.",
+    "desired_service_outcome": "검증된 최신 이력을 과장 없이 보여주고 팀 경험과 재현 가능한 실험을 중심으로 서술한다.",
+    "success_criteria": [
+      "Aimers 카드와 공개 리더보드 캡처가 렌더된다.",
+      "1103.51931점과 228위가 일치한다.",
+      "공개 리더보드에서 확인된 점수와 순위만 성과 수치로 사용한다.",
+      "390px와 1440px에서 overflow가 없다."
+    ],
+    "constraints": [
+      "기존 디자인 시스템을 유지한다.",
+      "팀 성과를 개인 단독 성과로 표현하지 않는다.",
+      "공식 결과 미확인 프로젝트는 산출물까지만 쓴다."
+    ]
+  },
+  "problem": {
+    "statement": "최근 팀 대회 경험과 검증된 결과가 포트폴리오에 없어 방문자가 현재 역량과 협업 경험을 정확히 판단하기 어렵다.",
+    "journey_scope": "touchpoint_only",
+    "omission_reason": "OTHER WORK 카드와 ABOUT 한 줄만 영향을 받는 정적 정보 갱신이므로 전체 사용자 여정과 서비스 블루프린트는 변하지 않는다."
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "type": "observation",
+      "source_id": "user-request-2026-09-01",
+      "summary": "사용자는 팀 참여와 멀티클래스 등 실제 수행한 시도를 중심으로 강조해 달라고 요청했다."
+    },
+    {
+      "id": "E2",
+      "type": "observation",
+      "source_id": "public/evidence/lg-aimers-9-leaderboard-228.jpg",
+      "summary": "공개 리더보드 캡처에서 팀 점수 1103.51931, 순위 228, 제출 111회를 확인했다."
+    },
+    {
+      "id": "E3",
+      "type": "decision",
+      "source_id": "src/App.tsx",
+      "summary": "기존 OTHER WORK 카드 패턴을 유지하면서 Aimers 카드와 증빙 이미지만 추가하고 오래된 대회 문구를 정정했다."
+    },
+    {
+      "id": "E4",
+      "type": "observation",
+      "source_id": "npm-run-lint-and-build-2026-09-01",
+      "summary": "ESLint와 TypeScript/Vite/SSR prerender 빌드가 모두 종료 코드 0으로 통과했다."
+    },
+    {
+      "id": "E5",
+      "type": "observation",
+      "source_id": "design-evidence/portfolio-hackathon-closeout-2026-09-01",
+      "summary": "1440px 데스크톱과 390px 모바일 production preview를 실제 렌더해 카드, 이미지, 줄바꿈과 overflow를 확인했다."
+    }
+  ],
+  "interaction_states": [
+    {
+      "task": "Aimers 팀 대회 카드 읽기",
+      "states": {
+        "default": {"status": "covered", "evidence": "데스크톱·모바일 렌더에서 제목, 설명, 리더보드 이미지, 메타가 보인다.", "reason": ""},
+        "focus": {"status": "not_applicable", "evidence": "", "reason": "Aimers 카드는 링크나 입력이 없는 정적 블록이다."},
+        "pressed": {"status": "not_applicable", "evidence": "", "reason": "정적 블록이라 pressed 상태가 없다."},
+        "disabled": {"status": "not_applicable", "evidence": "", "reason": "행동 요소가 없어 disabled 상태가 없다."},
+        "loading_pending": {"status": "not_applicable", "evidence": "", "reason": "데이터 요청 없이 정적 빌드 자산을 렌더한다."},
+        "empty": {"status": "not_applicable", "evidence": "", "reason": "정적 콘텐츠가 빌드 시 포함돼 빈 상태가 없다."},
+        "partial_stale": {"status": "not_applicable", "evidence": "", "reason": "실시간 데이터가 아닌 날짜가 고정된 증빙이다."},
+        "error": {"status": "not_applicable", "evidence": "", "reason": "오류 상태를 갖는 사용자 작업이 아니다."},
+        "cancelled": {"status": "not_applicable", "evidence": "", "reason": "취소 가능한 작업이 없다."},
+        "success": {"status": "covered", "evidence": "SSR dist/index.html에 Aimers 텍스트와 이미지 경로가 포함되고 production preview에서 보인다.", "reason": ""},
+        "recovery": {"status": "not_applicable", "evidence": "", "reason": "실패 후 복구가 필요한 상호작용이 없다."}
+      }
+    }
+  ],
+  "accessibility": {
+    "keyboard": {"status": "not_applicable", "evidence": "", "reason": "새 Aimers 카드는 정적 콘텐츠이며 기존 링크의 키보드 동작은 변경하지 않았다."},
+    "visible_focus": {"status": "not_applicable", "evidence": "", "reason": "새 포커스 가능 요소를 만들지 않았다."},
+    "accessible_name": {"status": "pass", "evidence": "리더보드 이미지에 점수와 순위를 설명하는 한국어 alt가 있다.", "reason": ""},
+    "contrast": {"status": "pass", "evidence": "기존 카드의 검증된 색상 토큰과 텍스트 스타일을 그대로 재사용했다.", "reason": ""},
+    "overflow": {"status": "pass", "evidence": "390px 모바일 실제 렌더에서 이미지와 긴 메타가 카드 폭 안에 유지된다.", "reason": ""},
+    "target_reachability": {"status": "not_applicable", "evidence": "", "reason": "새 클릭·터치 타깃을 추가하지 않았다."}
+  },
+  "responsiveness": {
+    "mobile": {"status": "pass", "evidence": "after-other-mobile-crop.png에서 390px 1열 카드와 이미지 비율을 확인했다.", "reason": ""},
+    "laptop": {"status": "pass", "evidence": "after-other-desktop-crop.png에서 1440px 3열 그리드 정렬을 확인했다.", "reason": ""},
+    "large": {"status": "pass", "evidence": "1440px production preview에서 첫 행 높이, 이미지, 다음 행 경계가 겹치지 않는다.", "reason": ""}
+  },
+  "artifacts": {
+    "design_system": "기존 src/styles.css 카드·타이포·색상 계약",
+    "prototype_or_figma": "production preview http://127.0.0.1:4173/",
+    "screenshots": [
+      "design-evidence/portfolio-hackathon-closeout-2026-09-01/after-other-desktop-crop.png",
+      "design-evidence/portfolio-hackathon-closeout-2026-09-01/after-other-mobile-crop.png"
+    ],
+    "interaction_evidence": [
+      "dist/index.html SSR content assertion",
+      "dist/evidence/lg-aimers-9-leaderboard-228.jpg asset assertion"
+    ],
+    "commit": "candidate based on f9b78d7; enclosing commit records final hash"
+  },
+  "verdict": {
+    "decision": "continue",
+    "rationale": "정확한 리더보드 근거와 팀 실험 서술이 기존 디자인 안에서 데스크톱·모바일 모두 정상 렌더되고 빌드가 통과했다.",
+    "next_step": "포트폴리오 커밋을 main에 푸시하고 GitHub Pages 배포 상태를 확인한다."
+  }
+}
