@@ -64,7 +64,7 @@ const Check = ({ size = 16 }: IconProps) => (
   </svg>
 )
 
-type ProjectVisualType = 'ise' | 'planner' | 'vibetown' | 'scpc'
+type ProjectVisualType = 'ise' | 'planner' | 'vibetown' | 'scpc' | 'aimers'
 
 type Project = {
   id: string
@@ -179,6 +179,25 @@ const projects: readonly Project[] = [
     ],
     visual: 'scpc',
   },
+  {
+    id: 'aimers',
+    number: '05',
+    period: '2026.08 — 09',
+    stage: 'TEAM ML · ONLINE HACKATHON',
+    title: 'LG Aimers 9기',
+    summary:
+      '147만 투구 로그에서 2025 제구 성공 확률을 예측한 팀 머신러닝 해커톤.',
+    detail:
+      '누적 통계에서 투구 단위 라벨을 복원하고 시즌 전이 검증으로 가설을 걸렀습니다. 팀 브랜치의 모델과 피처를 함께 검토하며 4클래스 감독, 조건부 통계와 앙상블을 발전시켰습니다.',
+    role: 'Team · 데이터 구조 분석, 실험 설계, 멀티클래스·조건부 피처, 제출 검증',
+    decision:
+      '이진 성공·실패만 학습하지 않고 성공·가운데 실패·반대 실패·기타의 4클래스로 원인을 분해했습니다. 작은 개인차는 표본수에 따라 수축해 과적합을 줄였습니다.',
+    results: ['공개 LB 1103.51931', '최종 228위', '4클래스 +28.61 LB'],
+    stack: ['Python', 'CatBoost', 'TabM', 'Time-series CV'],
+    links: [],
+    privateLabel: 'TEAM · PRIVATE REPO',
+    visual: 'aimers',
+  },
 ]
 
 type OtherWork = {
@@ -186,22 +205,11 @@ type OtherWork = {
   title: string
   description: string
   meta: string
-  image?: string
-  imageAlt?: string
   // 비공개 저장소 프로젝트는 링크가 없다. 그 경우 카드는 링크가 아닌 정적 블록으로 렌더한다.
   href?: string
 }
 
 const otherWork: readonly OtherWork[] = [
-  {
-    label: 'TEAM COMPETITION',
-    title: 'LG Aimers 9기',
-    description:
-      '147만 투구 로그로 2025 제구 성공 확률을 예측한 팀 해커톤. 실패 유형 4클래스, 플라툰·투스트라이크 조건부 통계와 CatBoost–TabM 앙상블을 실험했습니다.',
-    meta: 'PUBLIC 1103.51931 · 228위 · MultiClass · CatBoost · TabM',
-    image: '/evidence/lg-aimers-9-leaderboard-228.jpg',
-    imageAlt: 'LG Aimers 9기 공개 리더보드에서 팀이 1103.51931점으로 228위를 기록한 화면',
-  },
   {
     label: 'LIVE',
     title: '이음길',
@@ -390,8 +398,8 @@ function ProjectVisual({ type }: { type: ProjectVisualType }) {
 
   if (type === 'scpc') {
     return (
-      <div className="project-visual visual-scpc" aria-hidden="true">
-        <div className="score-ring">
+      <div className="project-visual visual-scpc">
+        <div className="score-ring" aria-hidden="true">
           <svg viewBox="0 0 120 120">
             <circle cx="60" cy="60" r="48" />
             <circle className="score-progress" cx="60" cy="60" r="48" />
@@ -401,7 +409,7 @@ function ProjectVisual({ type }: { type: ProjectVisualType }) {
             <strong>0.8610</strong>
           </div>
         </div>
-        <div className="scpc-output">
+        <div className="scpc-output" aria-hidden="true">
           <div className="output-head">
             <span>structured_output.json</span>
             <span className="output-ok"><Check /> deterministic</span>
@@ -414,11 +422,47 @@ function ProjectVisual({ type }: { type: ProjectVisualType }) {
   "audit": "passed"
 }`}</pre>
         </div>
-        <div className="scpc-foot">
+        <figure className="scpc-proof">
+          <img
+            alt="SCPC AI 챌린지 공개 리더보드에서 0.861점으로 269위를 기록한 화면"
+            height="694"
+            loading="lazy"
+            src="/evidence/scpc-ai-challenge-leaderboard-269.jpg"
+            width="1280"
+          />
+          <figcaption>PUBLIC LEADERBOARD · 0.861 · RANK 269</figcaption>
+        </figure>
+        <div className="scpc-foot" aria-hidden="true">
           <span>700 tasks</span>
           <span>0 external APIs</span>
           <span>byte-for-byte</span>
         </div>
+      </div>
+    )
+  }
+
+  if (type === 'aimers') {
+    return (
+      <div className="project-visual visual-aimers">
+        <div className="aimers-score">
+          <span lang="en">PUBLIC LEADERBOARD</span>
+          <strong>1103.51931</strong>
+          <small lang="en">LG AIMERS 9TH · CONTROL PREDICTION</small>
+        </div>
+        <div className="aimers-board">
+          <img
+            alt="LG Aimers 9기 공개 리더보드에서 팀이 1103.51931점으로 228위를 기록한 화면"
+            height="600"
+            loading="lazy"
+            src="/evidence/lg-aimers-9-leaderboard-228.jpg"
+            width="1280"
+          />
+        </div>
+        <dl className="aimers-stats" lang="en">
+          <div><dt>RANK</dt><dd>228</dd></div>
+          <div><dt>SUBMISSIONS</dt><dd>111</dd></div>
+          <div><dt>PITCH LOGS</dt><dd>1.47M</dd></div>
+        </dl>
       </div>
     )
   }
@@ -544,7 +588,7 @@ function App() {
           <dl className="hero-metrics" aria-label="주요 수치">
             <div>
               <dt>대표 프로젝트</dt>
-              <dd>4</dd>
+              <dd>5</dd>
             </div>
             <div>
               <dt>연속 유료 운영</dt>
@@ -738,14 +782,6 @@ function App() {
                     {item.href ? <ArrowUpRight size={24} /> : null}
                   </div>
                   <p>{item.description}</p>
-                  {item.image ? (
-                    <img
-                      alt={item.imageAlt ?? ''}
-                      className="other-proof"
-                      loading="lazy"
-                      src={item.image}
-                    />
-                  ) : null}
                   <small>{item.meta}</small>
                 </>
               )

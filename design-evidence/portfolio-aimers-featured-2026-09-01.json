@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.1",
+  "workflow": {
+    "mode": "PATCH",
+    "reason": "기존 포트폴리오의 대표 프로젝트 목록에 LG Aimers를 05번으로 승격하고 SCPC 리더보드 증빙을 시각 카드에 추가하는 국소 패치다.",
+    "affected_task": "방문자가 Selected Work에서 대표 프로젝트 05 LG Aimers와 SCPC의 실제 리더보드 결과를 이해한다.",
+    "intended_outcome": "LG Aimers가 주요 업무로 보이고, Aimers와 SCPC 모두 실제 리더보드 증빙을 함께 제공한다.",
+    "current_contract": "기존 #01–04 순서, 교차형 프로젝트 카드, 브랜드 타이포그래피와 반응형 레이아웃을 유지한다.",
+    "invariants": [
+      "기존 #01–04 프로젝트의 순서와 정보를 바꾸지 않는다.",
+      "Aimers를 OTHER WORK에 중복 노출하지 않는다.",
+      "팀 성과를 개인 단독 성과로 표현하지 않는다.",
+      "제공된 리더보드 이미지의 수치를 변경하지 않는다."
+    ],
+    "affected_gates": [
+      "대표 프로젝트 05번 계층과 히어로 개수 5",
+      "Aimers·SCPC 리더보드 이미지와 대체 텍스트",
+      "1440px 데스크톱과 390px 모바일 교차형 카드 레이아웃",
+      "OTHER WORK의 Aimers 중복 제거"
+    ],
+    "rendered_evidence": {
+      "kind": "manual_render_inspection",
+      "artifact": "design-evidence/portfolio-aimers-featured-2026-09-01/after-desktop.png; design-evidence/portfolio-aimers-featured-2026-09-01/after-mobile.png; design-evidence/portfolio-aimers-featured-2026-09-01/after-scpc-mobile.png",
+      "result": "1440px와 390px production preview에서 SCPC 코드 예시 아래의 리더보드, Aimers 05 카드, 이어지는 섹션 경계를 확인했다."
+    },
+    "omitted_deep_gates_reason": "LOW 위험도의 정적 콘텐츠·이미지 패치로 새 사용자 흐름, 입력, 비동기 상태를 추가하지 않아 전체 여정·서비스 블루프린트는 생략했다."
+  },
+  "risk": {
+    "profile": "LOW",
+    "rationale": "정적 포트폴리오 데이터, 로컬 이미지 자산, CSS만 변경하며 인증·데이터 쓰기·외부 API에 영향이 없다.",
+    "profile_change": null,
+    "waivers": []
+  },
+  "brief": {
+    "actor": "채용 담당자, 협업 제안자, 포트폴리오 방문자",
+    "context": "Selected Work를 순서대로 훑어보며 대표 경험과 검증 근거를 판단하는 상황",
+    "job_or_motivation": "어떤 문제를 어떤 방법으로 풀었고 실제 결과가 있는지 빠르게 파악한다.",
+    "observed_problem": "Aimers가 OTHER WORK에만 있어 중요도가 낮아 보였고, SCPC 카드는 스타일화된 점수·코드만 있어 실제 리더보드 근거가 없었다.",
+    "desired_user_outcome": "Aimers를 다섯 번째 대표 프로젝트로 인식하고 Aimers·SCPC의 공개 점수와 순위를 이미지로 검증한다.",
+    "desired_service_outcome": "팀 프로젝트의 방법과 결과를 과장 없이 대표 작업 흐름에 편입한다.",
+    "success_criteria": [
+      "Aimers가 05번 카드로 렌더되고 히어로 대표 프로젝트는 5개로 표시된다.",
+      "Aimers는 OTHER WORK에 중복되지 않는다.",
+      "SCPC 코드 예시 아래에 제공된 리더보드 이미지가 노출된다.",
+      "두 이미지에 수치를 포함한 한국어 alt가 있다.",
+      "390px과 1440px production preview에서 카드 겹침이 없다."
+    ],
+    "constraints": [
+      "기존 디자인 시스템과 교차 레이아웃을 유지한다.",
+      "팀 참여와 개인 기여를 구분한다.",
+      "새 외부 링크나 클릭 요소를 만들지 않는다."
+    ]
+  },
+  "problem": {
+    "statement": "대표 팀 해커톤 경험의 위치와 실제 결과 근거가 약해 방문자가 중요도와 신뢰도를 즉시 판단하기 어렵다.",
+    "journey_scope": "touchpoint_only",
+    "omission_reason": "Selected Work 카드와 정적 증빙 이미지만 바꾸므로 전체 사용자 여정은 변하지 않는다."
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "type": "observation",
+      "source_id": "user-request-2026-09-01",
+      "summary": "사용자가 Aimers를 메인 05번 항목으로 추가하고 SCPC 코드 예시 아래에 제공한 리더보드 사진을 넣어 달라고 요청했다."
+    },
+    {
+      "id": "E2",
+      "type": "observation",
+      "source_id": "public/evidence/lg-aimers-9-leaderboard-228.jpg",
+      "summary": "Aimers 공개 리더보드에서 1103.51931점, 228위, 111회 제출을 확인한다."
+    },
+    {
+      "id": "E3",
+      "type": "observation",
+      "source_id": "public/evidence/scpc-ai-challenge-leaderboard-269.jpg",
+      "summary": "SCPC AI 챌린지 공개 리더보드에서 0.861점과 269위를 확인한다."
+    },
+    {
+      "id": "E4",
+      "type": "observation",
+      "source_id": "npm-run-lint-and-build-2026-09-01",
+      "summary": "ESLint와 TypeScript/Vite/SSR prerender 빌드가 종료 코드 0으로 통과했다."
+    },
+    {
+      "id": "E5",
+      "type": "observation",
+      "source_id": "design-evidence/portfolio-aimers-featured-2026-09-01",
+      "summary": "1440px·390px production preview를 렌더해 SCPC 증빙, Aimers 05 카드, 다음 섹션 경계를 눈으로 확인했다."
+    }
+  ],
+  "interaction_states": [
+    {
+      "task": "대표 프로젝트와 리더보드 증빙 읽기",
+      "states": {
+        "default": {"status": "covered", "evidence": "데스크톱·모바일 렌더에서 프로젝트 제목, 설명, 수치, 이미지가 보인다.", "reason": ""},
+        "focus": {"status": "not_applicable", "evidence": "", "reason": "새 요소는 모두 정적 콘텐츠다."},
+        "pressed": {"status": "not_applicable", "evidence": "", "reason": "새 클릭 요소가 없다."},
+        "disabled": {"status": "not_applicable", "evidence": "", "reason": "행동 요소가 없다."},
+        "loading_pending": {"status": "not_applicable", "evidence": "", "reason": "로컬 정적 자산이다."},
+        "empty": {"status": "not_applicable", "evidence": "", "reason": "콘텐츠가 빌드 시 포함된다."},
+        "partial_stale": {"status": "not_applicable", "evidence": "", "reason": "날짜가 고정된 대회 결과다."},
+        "error": {"status": "not_applicable", "evidence": "", "reason": "오류 상태를 갖는 사용자 작업이 없다."},
+        "cancelled": {"status": "not_applicable", "evidence": "", "reason": "취소 가능한 작업이 없다."},
+        "success": {"status": "covered", "evidence": "SSR HTML에 두 이미지 경로와 Aimers 05 텍스트가 포함되고 preview에서 렌더된다.", "reason": ""},
+        "recovery": {"status": "not_applicable", "evidence": "", "reason": "복구가 필요한 상호작용이 없다."}
+      }
+    }
+  ],
+  "accessibility": {
+    "keyboard": {"status": "not_applicable", "evidence": "", "reason": "새 포커스 가능 요소를 만들지 않았다."},
+    "visible_focus": {"status": "not_applicable", "evidence": "", "reason": "새 포커스 가능 요소가 없다."},
+    "accessible_name": {"status": "pass", "evidence": "Aimers와 SCPC 리더보드 img에 각각 점수와 순위를 설명하는 한국어 alt가 있다.", "reason": ""},
+    "contrast": {"status": "pass", "evidence": "기존 SCPC 다크 토큰과 Aimers 마룬 배경 위에 고대비 텍스트를 사용했다.", "reason": ""},
+    "overflow": {"status": "pass", "evidence": "390px 실제 렌더에서 증빙 이미지가 카드 폭 안에 유지되고 다음 섹션과 겹치지 않는다.", "reason": ""},
+    "target_reachability": {"status": "not_applicable", "evidence": "", "reason": "새 터치 타깃이 없다."}
+  },
+  "responsiveness": {
+    "mobile": {"status": "pass", "evidence": "after-mobile.png과 after-scpc-mobile.png에서 390px 1열 배치와 이미지 비율을 확인했다.", "reason": ""},
+    "laptop": {"status": "pass", "evidence": "after-desktop.png에서 1440px 교차 배치와 SCPC·Aimers 카드 정렬을 확인했다.", "reason": ""},
+    "large": {"status": "pass", "evidence": "1440px production preview에서 증빙 이미지와 다음 프로젝트 경계가 겹치지 않는다.", "reason": ""}
+  },
+  "artifacts": {
+    "design_system": "기존 src/styles.css 프로젝트 카드·타이포·색상 계약",
+    "prototype_or_figma": "production preview http://127.0.0.1:4173/",
+    "screenshots": [
+      "design-evidence/portfolio-aimers-featured-2026-09-01/after-desktop.png",
+      "design-evidence/portfolio-aimers-featured-2026-09-01/after-mobile.png",
+      "design-evidence/portfolio-aimers-featured-2026-09-01/after-scpc-mobile.png"
+    ],
+    "interaction_evidence": [
+      "dist/index.html SSR content assertion",
+      "dist/evidence/lg-aimers-9-leaderboard-228.jpg asset assertion",
+      "dist/evidence/scpc-ai-challenge-leaderboard-269.jpg asset assertion"
+    ],
+    "commit": "candidate based on a331c6d; enclosing commit records final hash"
+  },
+  "verdict": {
+    "decision": "continue",
+    "rationale": "Aimers 05 승격과 SCPC 리더보드 증빙이 기존 디자인 안에서 데스크톱·모바일 모두 정상 렌더되고 lint·build가 통과했다.",
+    "next_step": "포트폴리오 main에 커밋·푸시하고 GitHub Pages 배포를 확인한다."
+  }
+}

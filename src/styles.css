@@ -1025,6 +1025,32 @@
     line-height: 1.75;
   }
 
+  .scpc-proof {
+    position: relative;
+    overflow: hidden;
+    margin-top: 18px;
+    border: 1px solid rgba(99, 239, 158, 0.18);
+    background: #fff;
+  }
+
+  .scpc-proof img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .scpc-proof figcaption {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: 7px 9px;
+    background: rgba(8, 13, 11, 0.88);
+    color: #9aaca3;
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 7px;
+    letter-spacing: 0.08em;
+  }
+
   .scpc-foot {
     display: grid;
     margin-top: 25px;
@@ -1040,6 +1066,78 @@
     font-size: 7px;
     text-align: center;
     text-transform: uppercase;
+  }
+
+  .visual-aimers {
+    display: grid;
+    padding: 34px;
+    align-content: space-between;
+    gap: 22px;
+    background:
+      radial-gradient(circle at 90% 8%, rgba(255, 187, 151, 0.22), transparent 34%),
+      linear-gradient(145deg, #6d2639, #371820);
+    color: #fff7f3;
+  }
+
+  .aimers-score {
+    display: grid;
+    gap: 5px;
+  }
+
+  .aimers-score span,
+  .aimers-score small,
+  .aimers-stats dt {
+    color: rgba(255, 247, 243, 0.58);
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 8px;
+    letter-spacing: 0.1em;
+  }
+
+  .aimers-score strong {
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: clamp(30px, 3.5vw, 48px);
+    letter-spacing: -0.06em;
+    line-height: 1;
+  }
+
+  .aimers-board {
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: white;
+    box-shadow: 0 22px 48px rgba(24, 5, 10, 0.32);
+  }
+
+  .aimers-board img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .aimers-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .aimers-stats div {
+    padding: 15px 10px 0;
+    border-right: 1px solid rgba(255, 255, 255, 0.13);
+  }
+
+  .aimers-stats div:first-child {
+    padding-left: 0;
+  }
+
+  .aimers-stats div:last-child {
+    padding-right: 0;
+    border-right: 0;
+  }
+
+  .aimers-stats dd {
+    margin-top: 6px;
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 18px;
+    font-weight: 750;
   }
 
   .project-body {
@@ -1472,14 +1570,6 @@
     font-size: 14px;
     line-height: 1.75;
     word-break: keep-all;
-  }
-
-  .other-proof {
-    width: 100%;
-    margin-top: 24px;
-    border: 1px solid var(--line);
-    aspect-ratio: 16 / 7.5;
-    object-fit: cover;
   }
 
   .other-card > small {
@@ -2086,6 +2176,10 @@
       height: 470px;
       border-width: 6px;
       border-radius: 32px 32px 0 0;
+    }
+
+    .visual-aimers {
+      padding: 24px;
     }
 
     .visual-planner {
