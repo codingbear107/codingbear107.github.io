@@ -100,7 +100,7 @@ const projects: readonly Project[] = [
     role: '문제 정의, 공공 API 17종 실측, 계산 엔진, Android 앱 개발',
     decision:
       '"될 것 같다"로 넘기지 않도록 기능마다 사전 기준을 먼저 정했습니다. 자체 경로 엔진은 상용 경로 일치율 65%로 기준(90%)에 못 미쳐 대체를 보류했고, 버스 정류장 모형은 오차 143초로 기준을 넘겨 적용했습니다.',
-    results: ['엔진 테스트 106개 통과', '7일 만에 실기기', '커밋 281개'],
+    results: ['엔진 테스트 106개 통과', '7일 만에 실기기', '커밋 1,052개'],
     stack: ['React Native', 'Expo', 'TypeScript', 'Firebase'],
     links: [],
     privateLabel: 'ANDROID PILOT · PRIVATE',
@@ -762,7 +762,7 @@ function App() {
             <article className="system-card toolkit-card" data-reveal>
               <div className="system-card-head" lang="en">
                 <span>01 · AGENT HARNESS</span>
-                <span>v0.23</span>
+                <span>v0.24</span>
               </div>
               <h3>에이전트가 빠르게 만들고,<br />사람이 확실하게 판단하는 구조.</h3>
               <p>
@@ -785,7 +785,7 @@ function App() {
                 ))}
               </ol>
               <dl className="system-stats" lang="en">
-                <div><dt>versions</dt><dd>28</dd></div>
+                <div><dt>versions</dt><dd>29</dd></div>
                 <div><dt>skills</dt><dd>14</dd></div>
                 <div><dt>hooks + reviewer</dt><dd>4+1</dd></div>
               </dl>
@@ -827,9 +827,9 @@ function App() {
                 </svg>
               </div>
               <dl className="system-stats" lang="en">
-                <div><dt>wiki pages</dt><dd>165</dd></div>
-                <div><dt>raw sources</dt><dd>126</dd></div>
-                <div><dt>log entries</dt><dd>181</dd></div>
+                <div><dt>wiki pages</dt><dd>168</dd></div>
+                <div><dt>raw sources</dt><dd>129</dd></div>
+                <div><dt>log entries</dt><dd>185</dd></div>
               </dl>
             </article>
           </div>
