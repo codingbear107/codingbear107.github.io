@@ -64,7 +64,7 @@ const Check = ({ size = 16 }: IconProps) => (
   </svg>
 )
 
-type ProjectVisualType = 'ise' | 'planner' | 'vibetown' | 'scpc' | 'aimers'
+type ProjectVisualType = 'jigak' | 'ise' | 'dongjak' | 'planner' | 'trustube' | 'scpc' | 'aimers'
 
 type Project = {
   id: string
@@ -88,8 +88,27 @@ type Project = {
 
 const projects: readonly Project[] = [
   {
-    id: 'ise',
+    id: 'jigak',
     number: '01',
+    period: '2026.09 — NOW',
+    stage: 'STARTUP ITEM · ANDROID PILOT',
+    title: '지각이',
+    summary:
+      '지도 앱이 알려 주지 않는 "집을 나설 시각"을, 도착 시각에서 거꾸로 계산해 알려 주는 통학 앱.',
+    detail:
+      '1학기 내내 버스를 30초 차이로 놓치던 불편에서 시작했습니다. 준비 시간·걸음 속도·요일별 시간표를 반영해 출발 데드라인과 3단계 알림을 줍니다. 모두의창업 2차 지원 아이템이며, 7일 만에 실기기 빌드까지 만든 뒤 2개월 넘게 이어 가고 있습니다.',
+    role: '문제 정의, 공공 API 17종 실측, 계산 엔진, Android 앱 개발',
+    decision:
+      '"될 것 같다"로 넘기지 않도록 기능마다 사전 기준을 먼저 정했습니다. 자체 경로 엔진은 상용 경로 일치율 65%로 기준(90%)에 못 미쳐 대체를 보류했고, 버스 정류장 모형은 오차 143초로 기준을 넘겨 적용했습니다.',
+    results: ['엔진 테스트 106개 통과', '7일 만에 실기기', '커밋 1,052개'],
+    stack: ['React Native', 'Expo', 'TypeScript', 'Firebase'],
+    links: [],
+    privateLabel: 'ANDROID PILOT · PRIVATE',
+    visual: 'jigak',
+  },
+  {
+    id: 'ise',
+    number: '02',
     period: '2026.05 — NOW',
     stage: 'LIVE · OFFICIAL LAUNCH',
     title: 'ISE 커뮤니티',
@@ -100,7 +119,7 @@ const projects: readonly Project[] = [
     role: 'Solo · 문제 정의, 기획, 디자인, 풀스택 개발, 배포',
     decision:
       'LMS를 3시간 주기로 동기화하고, 학교 이메일 인증과 문서 맥락 기반 AI를 하나의 서비스 흐름으로 묶었습니다.',
-    results: ['학과 공식 채널 출시', 'LMS 3시간 주기 동기화', '학교 이메일 인증'],
+    results: ['학과 공식 채널 출시', '학과생 50% 이상 가입', 'LMS 3시간 주기 동기화'],
     stack: ['Next.js', 'Firebase', 'Gemini', 'GraphRAG'],
     links: [
       {
@@ -115,8 +134,31 @@ const projects: readonly Project[] = [
     visual: 'ise',
   },
   {
+    id: 'dongjak',
+    number: '03',
+    period: '2026.09 — NOW',
+    stage: 'LIVE · TEAM OF 4 · COURSE',
+    title: '동작그만',
+    summary:
+      '중앙대·숭실대·동작구에 흩어진 대학생 제휴 혜택을 공식 출처로만 모은 웹 서비스.',
+    detail:
+      '창업계획(교양) 팀 프로젝트입니다. 혜택은 학교, 학생회, 매장 SNS에 흩어져 있고 기간·조건이 불분명해 실제로 쓰이지 못했습니다. 예시 혜택을 모두 지우고 실제 제휴만 남긴 채 2026.11.17 공개 운영을 시작했습니다.',
+    role: 'Team(4) · 개발 전담, 시연 영상 제작',
+    decision:
+      '검색 API는 약관상 결과 저장과 AI 입력이 금지돼 쓰지 않았습니다. 학교·학생회 공식 공지에서 후보를 모으고, 운영자가 원문을 확인한 뒤에만 게시합니다.',
+    results: ['공식 출처 혜택 14건', '운영자 확인 후 게시', '2026.11.17 공개'],
+    stack: ['Next.js', 'Firebase', 'TypeScript'],
+    links: [
+      {
+        href: 'https://dongjakgeuman.web.app',
+        label: '서비스',
+      },
+    ],
+    visual: 'dongjak',
+  },
+  {
     id: 'planner',
-    number: '02',
+    number: '04',
     period: '2026.01 — NOW',
     stage: 'LIVE · PAID INTERNAL APP',
     title: '원생 계획표 통합 운영 앱',
@@ -134,31 +176,31 @@ const projects: readonly Project[] = [
     visual: 'planner',
   },
   {
-    id: 'vibetown',
-    number: '03',
-    period: '2026.05 — NOW',
-    stage: 'PUBLIC PROTOTYPE · PRE-VALIDATION',
-    title: 'Vibetown',
+    id: 'trustube',
+    number: '05',
+    period: '2026.11',
+    stage: 'PROTOTYPE · TEAM OF 5 · COURSE',
+    title: 'Trustube',
     summary:
-      '고등학생이 AI와 함께 자신의 첫 웹 프로젝트를 완성하도록 돕는 한국어 바이브코딩 SaaS.',
+      'AI가 만든 정보를 믿어도 될지, 영상마다 신뢰성 척도를 신호등으로 보여 주는 동영상 플랫폼 프로토타입.',
     detail:
-      '예시 프로젝트 탐색부터 명세 작성, 웹 IDE, 도구 사용 학습, 배포까지 이어지는 경험을 구현했습니다. 현재 공개 프로토타입 단계이며 사용자·시장 검증은 아직 시작 전입니다.',
-    role: 'Solo · 제품 전략, UX, 풀스택, 배포 인프라, 테스트',
+      'AI시대의 디자인사고(교양) 팀 프로젝트입니다. AI를 썼다고 감점하지 않고, 화질 보정은 0점, 정직하게 고지한 창작물은 위험을 낮추며 실존 인물 합성·뉴스 사칭·미고지는 위험을 높입니다.',
+    role: 'Team(5) · 개발 전담, 시연 영상 제작',
     decision:
-      '브라우저에 프로젝트 키를 노출하지 않는 짧은 공개 URL과 동일 출처 프록시를 설계해, 학생 결과물을 안전하게 공유하도록 했습니다.',
-    results: ['공개 프로토타입', 'Unit 119/119', '키 없는 공개 URL'],
-    stack: ['React', 'Cloudflare', 'Firebase', 'AI Agents'],
+      '신뢰성 척도 = 사실 주장 부분의 신뢰성 + 나머지 부분의 (100 − 기만 위험). 2분 50초 시연 영상도 브라우저 자동화와 합성 음성으로 녹화·자막까지 자동 생성했습니다.',
+    results: ['신뢰성 신호등 배지', '50 미만 공유 경고', '자동 생성 시연 영상'],
+    stack: ['React', 'Vite', 'TypeScript', 'Playwright'],
     links: [
       {
-        href: 'https://vibetown.co.kr',
+        href: 'https://trustube.vercel.app',
         label: '프로토타입',
       },
     ],
-    visual: 'vibetown',
+    visual: 'trustube',
   },
   {
     id: 'scpc',
-    number: '04',
+    number: '06',
     period: '2026.07 · 5-DAY SPRINT',
     stage: 'OPEN SOURCE · AI CHALLENGE',
     title: 'SCPC Agent Harness',
@@ -166,10 +208,10 @@ const projects: readonly Project[] = [
       '모호한 AI 요청을 일관된 정책·행동 계획으로 바꾸는 결정론적 에이전트 하네스.',
     detail:
       '외부 LLM 없이 구조와 의미를 해석하는 규칙 기반 시스템을 만들고, 5일간 평가 루프를 반복해 공개 점수를 0.379에서 0.861까지 높였습니다.',
-    role: 'Solo · 실험 설계, 규칙 엔진, 평가 하네스, 오픈소스',
+    role: 'Solo · 실험 설계, 규칙 엔진, 평가 하네스, 오픈소스 · 지금 쓰는 하네스의 출발점',
     decision:
       '파서·불변식·준수 감사를 결정론적으로 분리하고, 변형 테스트로 같은 의미의 입력에서 정책이 흔들리지 않는지 검증했습니다.',
-    results: ['1,845명 중 269위', '0.379 → 0.861', '외부 LLM·네트워크 0'],
+    results: ['상위 15% (1,844명 중 269위)', '0.379 → 0.861', '외부 LLM·네트워크 0'],
     stack: ['Python', 'Deterministic AI', 'Evaluation', 'Agent Harness'],
     links: [
       {
@@ -181,7 +223,7 @@ const projects: readonly Project[] = [
   },
   {
     id: 'aimers',
-    number: '05',
+    number: '07',
     period: '2026.08 — 09',
     stage: 'TEAM ML · ONLINE HACKATHON',
     title: 'LG Aimers 9기',
@@ -189,10 +231,10 @@ const projects: readonly Project[] = [
       '147만 투구 로그에서 2025 제구 성공 확률을 예측한 팀 머신러닝 해커톤.',
     detail:
       '누적 통계에서 투구 단위 라벨을 복원하고 시즌 전이 검증으로 가설을 걸렀습니다. 팀 브랜치의 모델과 피처를 함께 검토하며 4클래스 감독, 조건부 통계와 앙상블을 발전시켰습니다.',
-    role: 'Team · 데이터 구조 분석, 실험 설계, 멀티클래스·조건부 피처, 제출 검증',
+    role: 'Team(4) · 점수 한계선 돌파 담당 · 팀 기준선이 된 900점대를 가장 먼저 확보, 1~2점씩 오르던 구간에서 혼자 30점대 상승을 두 번 견인',
     decision:
       '이진 성공·실패만 학습하지 않고 성공·가운데 실패·반대 실패·기타의 4클래스로 원인을 분해했습니다. 작은 개인차는 표본수에 따라 수축해 과적합을 줄였습니다.',
-    results: ['공개 LB 1103.51931', '최종 228위', '4클래스 +28.61 LB'],
+    results: ['상위 10% (2,402명 중 228위)', '공개 LB 1103.51931', '단독 30점대 상승 ×2'],
     stack: ['Python', 'CatBoost', 'TabM', 'Time-series CV'],
     links: [],
     privateLabel: 'TEAM · PRIVATE REPO',
@@ -210,6 +252,14 @@ type OtherWork = {
 }
 
 const otherWork: readonly OtherWork[] = [
+  {
+    label: 'LESSON',
+    title: 'Vibetown',
+    description:
+      '고등학생용 바이브코딩 웹 IDE. 4일 만에 데모를 띄웠지만 학생을 한 명도 만나지 않았고 모두의창업 1차에서 탈락했습니다. 이후 문제 고르기·만드는 순서·완료 기준을 바꿨습니다.',
+    meta: 'React · Cloudflare · Firebase',
+    href: 'https://vibetown.co.kr',
+  },
   {
     label: 'LIVE',
     title: '이음길',
@@ -355,43 +405,60 @@ function ProjectVisual({ type }: { type: ProjectVisualType }) {
     )
   }
 
-  if (type === 'vibetown') {
+  if (type === 'jigak' || type === 'dongjak') {
+    const shot =
+      type === 'jigak'
+        ? {
+            alt: '지각이 오늘 화면. 출발 데드라인 8시 35분과 탑승 경로, 준비 시작 알림이 보인다',
+            src: '/projects/jigak-today.webp',
+            width: 540,
+            height: 990,
+            caption: 'TODAY · 2026.11 BUILD',
+          }
+        : {
+            alt: '동작그만 1차 빌드 모바일 혜택 피드 화면',
+            src: '/projects/dongjakgeuman-feed.webp',
+            width: 360,
+            height: 780,
+            caption: 'FEED · FIRST BUILD',
+          }
     return (
-      <div className="project-visual visual-vibetown" aria-hidden="true">
-        <div className="vibe-sidebar">
-          <span className="vibe-mark">V</span>
-          <span className="vibe-item is-active" />
-          <span className="vibe-item" />
-          <span className="vibe-item" />
+      <div className={`project-visual visual-phone visual-${type}`}>
+        <img
+          alt={shot.alt}
+          height={shot.height}
+          loading="lazy"
+          src={shot.src}
+          width={shot.width}
+        />
+        <span className="phone-caption" lang="en">{shot.caption}</span>
+      </div>
+    )
+  }
+
+  if (type === 'trustube') {
+    return (
+      <div className="project-visual visual-browser visual-trustube">
+        <div className="browser-frame">
+          <div className="browser-bar" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+            <span className="browser-address">trustube.vercel.app</span>
+          </div>
+          <img
+            alt="Trustube 홈 화면. 영상마다 오른쪽 위에 신뢰성 신호등 배지가 붙어 있다"
+            height="716"
+            loading="lazy"
+            src="/projects/trustube-home.webp"
+            width="1200"
+          />
         </div>
-        <div className="vibe-main">
-          <div className="vibe-header">
-            <div>
-              <small>MY FIRST BUILD</small>
-              <strong>나만의 날씨 앱</strong>
-            </div>
-            <span>배포 준비</span>
-          </div>
-          <div className="vibe-workspace">
-            <div className="vibe-code">
-              <span><i className="blue">const</i> weather = <i className="mint">await</i> getWeather()</span>
-              <span><i className="blue">return</i> (</span>
-              <span className="indent">&lt;WeatherCard</span>
-              <span className="indent deep">city=<i className="amber">&quot;Seoul&quot;</i></span>
-              <span className="indent">/&gt;</span>
-              <span>)</span>
-            </div>
-            <div className="vibe-preview">
-              <small>SEOUL</small>
-              <strong>27°</strong>
-              <span>맑음</span>
-            </div>
-          </div>
-          <div className="vibe-message">
-            <span>AI</span>
-            <p>좋아요. 이제 실제 날씨 데이터를 연결해 볼게요.</p>
-          </div>
-        </div>
+        <ul className="trust-legend" aria-label="신뢰성 척도 신호등 기준">
+          <li><i className="is-red" aria-hidden="true" />30 미만 빨강</li>
+          <li><i className="is-amber" aria-hidden="true" />50 미만 노랑</li>
+          <li><i className="is-green" aria-hidden="true" />그 이상 초록</li>
+        </ul>
       </div>
     )
   }
@@ -556,7 +623,7 @@ function App() {
             <div className="signal-title">
               <small lang="en">CURRENT FOCUS</small>
               <strong lang="en">Education SaaS</strong>
-              <p>배우는 사람이 자신의 첫 제품을 끝까지 완성하게 만드는 경험.</p>
+              <p>고등학생이 실습으로 첫 제품을 끝까지 완성하는 교육. 모교에서 시작합니다.</p>
             </div>
             <ol className="signal-flow" lang="en">
               <li>
@@ -588,19 +655,19 @@ function App() {
           <dl className="hero-metrics" aria-label="주요 수치">
             <div>
               <dt>대표 프로젝트</dt>
-              <dd>5</dd>
+              <dd>7</dd>
             </div>
             <div>
               <dt>연속 유료 운영</dt>
               <dd>3<sup>개월</sup></dd>
             </div>
             <div>
-              <dt>SCPC 참가자 중 순위</dt>
-              <dd className="metric-rank">269<small>/1,845</small></dd>
+              <dt>삼성 SCPC AI · 개인</dt>
+              <dd className="metric-rank"><small>상위</small>15<small>%</small></dd>
             </div>
             <div>
-              <dt>학과 공식 출시</dt>
-              <dd>1</dd>
+              <dt>LG Aimers 9기 · 팀</dt>
+              <dd className="metric-rank"><small>상위</small>10<small>%</small></dd>
             </div>
           </dl>
         </section>
@@ -683,24 +750,26 @@ function App() {
           <div className="section-heading section-heading-light" data-reveal>
             <div>
               <p className="section-kicker" lang="en">THE SYSTEM BEHIND THE WORK</p>
-              <h2>한 번의 경험을<br />다음 제품의 속도로.</h2>
+              <h2>한 번의 실패를<br />다음 작업의 규칙으로.</h2>
             </div>
             <p>
-              프로젝트마다 다시 헤매지 않도록 시행착오와 검증 방식을 도구로
-              남깁니다.
+              SCPC에서 대회용으로 처음 만든 하네스를 LLM 위키로 계속 보완해,
+              지금은 앱·ML·반도체 설계·디자인까지 모든 작업의 기본값으로 씁니다.
             </p>
           </div>
 
           <div className="system-grid">
             <article className="system-card toolkit-card" data-reveal>
               <div className="system-card-head" lang="en">
-                <span>01 · AGENT TOOLKIT</span>
-                <span>v0.7.1</span>
+                <span>01 · AGENT HARNESS</span>
+                <span>v0.24</span>
               </div>
               <h3>에이전트가 빠르게 만들고,<br />사람이 확실하게 판단하는 구조.</h3>
               <p>
-                PRD 인테이크부터 단일 가설 실험, 병렬 코드리뷰, 불변성 테스트,
-                완료 증거까지 한 흐름으로 묶었습니다.
+                AI 코딩 도구가 일을 시작할 때마다 자동으로 따르는 규칙과 검사 도구
+                묶음입니다. 말에게 씌우는 마구처럼, 힘센 AI가 엉뚱한 방향으로 달리지
+                않게 잡아 줍니다. 사고가 나면 원인을 위키에 적고, 재발 방지 규칙을
+                하네스에 넣습니다.
               </p>
               <ol
                 aria-label="Agent Toolkit flow"
@@ -716,9 +785,9 @@ function App() {
                 ))}
               </ol>
               <dl className="system-stats" lang="en">
-                <div><dt>specialized skills</dt><dd>9</dd></div>
-                <div><dt>review agent</dt><dd>1</dd></div>
-                <div><dt>evidence levels</dt><dd>3</dd></div>
+                <div><dt>versions</dt><dd>29</dd></div>
+                <div><dt>skills</dt><dd>14</dd></div>
+                <div><dt>hooks + reviewer</dt><dd>4+1</dd></div>
               </dl>
             </article>
 
@@ -729,8 +798,9 @@ function App() {
               </div>
               <h3>프로젝트의 맥락을<br />AI가 읽을 수 있는 지식으로.</h3>
               <p>
-                원본 기록, 상호링크 위키, 세션 부트스트랩, Git 롤백을 연결해
-                결정과 교훈이 다음 작업에 이어지도록 설계했습니다.
+                목표·판단 원칙·프로젝트별 결정과 실패 이유를 AI가 읽을 수 있게 모은
+                개인 지식 저장소입니다. 대화가 끝나면 잊는 AI에게 건네는 인수인계서이자,
+                열정이 식어도 맥락이 남는 외장 기억입니다.
               </p>
               <div className="wiki-graph" aria-hidden="true">
                 <svg viewBox="0 0 520 210">
@@ -757,9 +827,9 @@ function App() {
                 </svg>
               </div>
               <dl className="system-stats" lang="en">
-                <div><dt>wiki pages</dt><dd>33</dd></div>
-                <div><dt>internal links</dt><dd>184</dd></div>
-                <div><dt>dead links</dt><dd>0</dd></div>
+                <div><dt>wiki pages</dt><dd>168</dd></div>
+                <div><dt>raw sources</dt><dd>129</dd></div>
+                <div><dt>log entries</dt><dd>185</dd></div>
               </dl>
             </article>
           </div>
@@ -853,15 +923,15 @@ function App() {
               교훈은 하네스와 위키에 축적해 다음 도전의 출발점으로 씁니다.
             </p>
             <p>
-              지금은 바이브코딩 교육 SaaS를 만들고 있습니다. 시장과 비즈니스
-              모델이 선명한 팀에서 구현을 책임지거나, 초기 아이디어를 함께
-              제품으로 만드는 협업에도 열려 있습니다.
+              다음 목표는 고등학생 대상 실습형 바이브코딩 교육입니다. 모교에서
+              시작해 전국 고등학교 코딩 교육의 표준으로 넓히려 합니다. 시장과
+              비즈니스 모델이 선명한 팀에서 구현을 책임지는 협업에도 열려 있습니다.
             </p>
             <dl className="about-facts" lang="en">
               <div><dt>Based in</dt><dd>Seoul, Korea</dd></div>
               <div><dt>Study</dt><dd>CAU · Intelligent Semiconductor Engineering</dd></div>
               <div><dt>Focus</dt><dd>AI Product · EdTech · SaaS</dd></div>
-              <div><dt>Recent · 2026.09</dt><dd lang="ko">LG Aimers 9기 온라인 해커톤 팀 참여 · 멀티클래스·조건부 통계·앙상블 실험 · 최종 228위</dd></div>
+              <div><dt>Recent · 2026.11</dt><dd lang="ko">지각이 Android 파일럿 · 동작그만 공개 운영 · Trustube 프로토타입</dd></div>
             </dl>
           </div>
         </section>
